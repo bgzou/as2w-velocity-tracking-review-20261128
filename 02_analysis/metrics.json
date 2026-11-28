@@ -1,0 +1,139 @@
+{
+  "input_sessions": [
+    "20261127-143653_v66glideland-flatstep-factory",
+    "20261127-150541_v66glideland-flatstep-factory"
+  ],
+  "nominal_wheel_radius_m": 0.086,
+  "rows_policy": {
+    "14:36": 3710,
+    "15:05": 7582
+  },
+  "gyro_bias_15_05_rad_s": [
+    -0.0031957929,
+    0.0,
+    0.00213052868
+  ],
+  "yaw_segment_15_05": {
+    "duration_s": 2.720016719000002,
+    "n": 137,
+    "cmd_mean_rad_s": 0.7991384059562043,
+    "imu_mean_rad_s": 0.8079108634898182,
+    "imu_std_rad_s": 0.16679104702182593,
+    "error_mean_rad_s": 0.008772457533613782,
+    "error_mae_rad_s": 0.13399810310002822,
+    "error_abs_p95_rad_s": 0.30312982470676303
+  },
+  "glide_turn_segment_15_05": {
+    "duration_s": 1.5401040619999975,
+    "n": 78,
+    "pitch_median_deg": -88.84795932611306,
+    "body_up_unit_mean_xyz": [
+      0.9999741496246983,
+      0.0023897724537670314,
+      -0.006423048719014873
+    ],
+    "gyro_raw_mean_xyz_rad_s": [
+      0.5168853665128206,
+      0.0038103684675641013,
+      -0.0012291511307692309
+    ],
+    "rear_wheel_dq_mean_RL_RR_rad_s": [
+      -1.510853137179487,
+      1.141911069423077
+    ],
+    "rear_wheel_dq_right_minus_left_mean_rad_s": 2.6527642066025643,
+    "model_rear_wheel_center_track_mean_m": 0.44215476746750143,
+    "wheel_yaw_proxy_mean_rad_s": 0.515956122871107,
+    "wheel_yaw_proxy_mae_to_cmd_rad_s": 0.031436681075458064,
+    "wheel_yaw_proxy_mae_to_imu_rad_s": 0.021367306421872165,
+    "cmd_mean_rad_s": 0.49938461643589743,
+    "world_vertical_spin_mean_rad_s": 0.5200911875382855,
+    "world_vertical_spin_std_rad_s": 0.022591705907073833,
+    "error_mean_rad_s": 0.020706571102388088,
+    "error_mae_rad_s": 0.02501308371632071
+  },
+  "glide_turn_segment_14_36": {
+    "duration_s": 1.4388623429999967,
+    "n": 73,
+    "cmd_mean_rad_s": 0.4833976476027397,
+    "model_rear_wheel_center_track_mean_m": 0.44145106653990235,
+    "wheel_yaw_proxy_mean_rad_s": 0.540630391304279,
+    "imu_vertical_spin_mean_rad_s": 0.5497604736487022,
+    "wheel_proxy_mae_to_imu_rad_s": 0.024422791993014906,
+    "gyro_bias_rad_s": [
+      -0.00213052868,
+      0.0,
+      0.00213052868
+    ]
+  },
+  "quiet_15_05": {
+    "early_duration_s": 4.120014687,
+    "late_duration_s": 5.160196406000011,
+    "early_horizontal_accel_mean_m_s2": [
+      -0.07718591626782728,
+      0.09340244950503264
+    ],
+    "late_horizontal_accel_mean_m_s2": [
+      -0.11182108218152055,
+      0.06904467872617252
+    ]
+  },
+  "lateral_pulse_15_05": {
+    "duration_s": 1.2999954690000095,
+    "cmd_mean_vy_m_s": 0.44999998799999996,
+    "imu_delta_v_early_bias_m_s": [
+      0.009350583873975561,
+      0.2657722033589314
+    ],
+    "imu_delta_v_late_bias_m_s": [
+      0.05437614262984038,
+      0.2974371950063905
+    ],
+    "initial_velocity_known": false
+  },
+  "wheel_response_14_36": {
+    "high_rate_rows_in_walk": 22181,
+    "policy_walk_rows": 2219,
+    "moving_cmd_samples": 268,
+    "wheel_proxy_mae_to_cmd_m_s": 0.11990691819534477,
+    "wheel_proxy_corr_to_cmd": 0.7042208579352137,
+    "ground_speed_verified": false
+  },
+  "walk_by_session": {
+    "14:36": {
+      "longest_nonzero_cmd_run_s": 2.0797884369999977,
+      "longest_vx_plateau_any_other_axes_s": 0.279947344,
+      "max_abs_cmd_vx_m_s": 0.327999949,
+      "moving_rows": 268,
+      "wheel_equiv_mae_to_cmd_m_s": 0.11990691819534477,
+      "wheel_equiv_corr_to_cmd": 0.7042208579352137
+    },
+    "15:05": {
+      "longest_nonzero_cmd_run_s": 2.880135781,
+      "longest_vx_plateau_any_other_axes_s": 0.28019703100000015,
+      "max_abs_cmd_vx_m_s": 0.436000168,
+      "moving_rows": 578,
+      "wheel_equiv_mae_to_cmd_m_s": 0.1121198118173976,
+      "wheel_equiv_corr_to_cmd": 0.7358306843025355
+    }
+  },
+  "longest_pure_plateaus_s": {
+    "14:36 FLATSTEP vx": 0.279427812,
+    "14:36 FLATSTEP vy": 0.6798885939999995,
+    "14:36 FLATSTEP wz": 0.0,
+    "14:36 WALK vx": 0.279947344,
+    "14:36 WALK wz": 1.4388623429999967,
+    "15:05 FLATSTEP vx": 0.3000204689999997,
+    "15:05 FLATSTEP vy": 1.2999954690000095,
+    "15:05 FLATSTEP wz": 2.720016719000002,
+    "15:05 WALK vx": 0.28019703100000015,
+    "15:05 WALK wz": 1.5401040619999975
+  },
+  "limitations": [
+    "No independent planar velocity or position truth.",
+    "Most command pulses lack a stable plateau.",
+    "14:36 ends with stale LowState / publisher rc=1.",
+    "15:05 high-rate LowState and protection monitors failed (23-byte error files).",
+    "IMU integral is delta-v only unless an initial zero velocity is established."
+  ]
+}
