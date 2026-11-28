@@ -2,10 +2,38 @@ Source: `部署测试/02_现场操作/1127_踏步行走_起身行走_落地_四�
 Original SHA256: `e377f4e2c8d0ad08120a7da2f792695066750d58487f856ffc345339c6514489`
 Line numbers refer to the unchanged original file. This is an excerpt for review.
 
+### Original lines 225–248
+```cpp
+  225: using active_policy::Targets;
+  226: using active_policy::Vector3;
+  227:
+  228: #if defined(AS2W_POLICY_TWO_STAGE)
+  229: // C1GLIDE keeps TWO controllers with their own SensorState / Targets types
+  230: // (separate namespaces, identical layout). Convert at the single handover
+  231: // point so the shared logging, guard and publisher plumbing stays unchanged.
+  232: glide_policy::SensorState to_glide_sensors(const SensorState& s) {
+  233:     glide_policy::SensorState g{};
+  234:     g.gyro = s.gyro;
+  235:     g.body_to_world_wxyz = s.body_to_world_wxyz;
+  236:     g.position = s.position;
+  237:     g.velocity = s.velocity;
+  238:     g.axle_xy = {0.f, 0.f};
+  239:     g.world_velocity_xy = {0.f, 0.f};
+  240:     // No calibrated world-frame odometry on the real robot. This flag only
+  241:     // ever ENABLES the delivered parking position term and deploy.yaml keeps
+  242:     // park_position_hold false, so the term stays exactly 0.
+  243:     g.pose_valid = false;
+  244:     return g;
+  245: }
+  246: Targets to_publish_targets(const glide_policy::Targets& g) {
+  247:     Targets t{};
+  248:     t.active = g.active;
+```
+
 ### Original lines 1058–1152
 ```cpp
  1058: #endif
- 1059: 
+ 1059:
  1060: #if defined(AS2W_POLICY_TWO_STAGE)
  1061: // C1GLIDE glide stick map (2026-11-26 operator envelope).
  1062: //   LY -> vx WINDOW: |ly| <= 0.05 -> 0; otherwise |vx| ramps from
@@ -38,7 +66,7 @@ Line numbers refer to the unchanged original file. This is an excerpt for review
  1089:     return cmd;
  1090: }
  1091: #endif
- 1092: 
+ 1092:
  1093: #if defined(AS2W_R2000A_JOYSTICK_CANDIDATE)
  1094: // R2000A bounded joystick map: LY -> vx, LX -> vy. Lateral is a delivered
  1095: // sim2sim-verified capability of this policy (LEFT/RIGHT 0.30 m/s survive
@@ -60,7 +88,7 @@ Line numbers refer to the unchanged original file. This is an excerpt for review
  1111:     return cmd;
  1112: }
  1113: #endif
- 1114: 
+ 1114:
  1115: #if defined(AS2W_POLICY_FLATSTEP) || defined(AS2W_POLICY_FLATSTEP_COEXIST)
  1116: // FLATSTEP v9 joystick map: LY -> vx, LX -> vy, RX -> wz, linear with a 0.05
  1117: // dead zone and 0.85 full scale per axis (the delivery specifies a linear map
@@ -81,7 +109,7 @@ Line numbers refer to the unchanged original file. This is an excerpt for review
  1132:     return cmd;
  1133: }
  1134: #endif
- 1135: 
+ 1135:
  1136: #if defined(AS2W_ARMD_JOYSTICK_CANDIDATE)
  1137: // armD bounded joystick map: LY -> vx within +-vx_limit (straight fwd/bwd
  1138: // are the dual-simulator verified envelope); RX -> RIGHT yaw only
@@ -122,7 +150,7 @@ Line numbers refer to the unchanged original file. This is an excerpt for review
  4176:         std::cout << "POLICY_LOWPASS tau_ms=" << policy_lowpass_ms
  4177:                   << " wheels=" << policy_lowpass_wheels
  4178:                   << " (0=OFF; enabled only for isolated candidate builds)\n";
- 4179: 
+ 4179:
  4180:         // ── Shared state (g_abort is global for signal handler) ──
 ```
 
